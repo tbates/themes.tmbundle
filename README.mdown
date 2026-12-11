@@ -1,6 +1,10 @@
+The Themes bundle provides a set of over 20 themes, including light and dark versions, and which work well with TextMate.
+
+It also contains the "macOS System theme" used by TextMate in dialog fields, as well as Print themes, and some core settings.
+
 # Installation
 
-You can install this bundle in TextMate by opening the preferences and going to the bundles tab. After installation it will be automatically updated for you.
+The Themes bundle is a core bundle and is automatically installed in TextMate. It is also automatically updated for you.
 
 # General
 
