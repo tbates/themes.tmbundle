@@ -1,10 +1,13 @@
 /*
-	Print style for HTML output: an editorial/journal sheet meant to read
-	well on paper. The page margins come from the print info (0.5 in), so
-	the body itself carries none. All sizes hang off the root font size,
-	which the preview zoom scales through --tm-print-zoom (set from the
-	app; see OakWebPreviewPrintZoomScript), so printed text grows and
-	shrinks with clean rewrapping instead of tiling across extra pages.
+	Print styles for HTML output. The rules below this comment are the
+	editorial Article style. The Technical (Code) style at the end of
+	the sheet overrides them when the app sets
+	html[data-tm-print-style="technical"] (View > Preview Themes >
+	Print Style). Both share the page geometry: margins come from the
+	print info (0.5 in), so the body itself carries none, and all sizes
+	hang off the root font size, which the preview zoom scales through
+	--tm-print-zoom (see OakWebPreviewPrintZoomScript), so printed text
+	grows and shrinks with clean rewrapping instead of tiling.
 */
 
 html {
@@ -284,4 +287,85 @@ div.footnotes {
 	padding-top: 0.6em;
 	font-size: 0.85em;
 	color: #3a3f45;
+}
+
+/*
+	Technical (Code) print style: the modernised descendant of this
+	sheet's original 2005 rules — compact sans, ragged right, grid
+	tables — without their stacked body margins, unwrapped <pre>, or
+	missing table rules. Selected from the app's Print Style menu.
+*/
+html[data-tm-print-style="technical"] body {
+	font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	line-height: 1.45;
+	font-variant-ligatures: none;
+}
+
+html[data-tm-print-style="technical"] h1 {
+	font-size: 1.5em;
+	letter-spacing: 0;
+	border-bottom: 0.5pt solid #999;
+}
+
+html[data-tm-print-style="technical"] h2 {
+	font-size: 1.25em;
+	border-bottom: 0.4pt dotted #999;
+}
+
+html[data-tm-print-style="technical"] h3 {
+	font-size: 1.08em;
+}
+
+html[data-tm-print-style="technical"] h4 {
+	font-style: normal;
+}
+
+html[data-tm-print-style="technical"] h5,
+html[data-tm-print-style="technical"] h6 {
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+html[data-tm-print-style="technical"] p,
+html[data-tm-print-style="technical"] li p {
+	text-align: left;
+	hyphens: none;
+}
+
+html[data-tm-print-style="technical"] a:link,
+html[data-tm-print-style="technical"] a:visited {
+	color: #0645ad;
+	text-decoration-color: #0645ad;
+}
+
+html[data-tm-print-style="technical"] blockquote {
+	font-style: normal;
+	border-left-color: #999;
+}
+
+html[data-tm-print-style="technical"] pre {
+	background: #f4f4f4;
+	border-color: #bbb;
+	border-left: 0.5pt solid #bbb;
+}
+
+html[data-tm-print-style="technical"] table,
+html[data-tm-print-style="technical"] .pro_table {
+	border: 0.5pt solid #999;
+}
+
+html[data-tm-print-style="technical"] table th,
+html[data-tm-print-style="technical"] .pro_table th {
+	background: #eee;
+	border: 0.5pt solid #999;
+}
+
+html[data-tm-print-style="technical"] table td,
+html[data-tm-print-style="technical"] .pro_table td {
+	border: 0.5pt solid #bbb;
+}
+
+html[data-tm-print-style="technical"] table tbody tr:last-child td,
+html[data-tm-print-style="technical"] .pro_table tbody tr:last-child td {
+	border-bottom: 0.5pt solid #bbb;
 }
