@@ -128,30 +128,37 @@ li {
 	hyphens: auto;
 }
 
+/* Task-list items carry no bullet: the checkbox replaces it.
+   redcarpet emits the checkbox inside an ordinary bulleted <li>. */
+li:has(> input[type="checkbox"]) {
+	list-style: none;
+}
+
 /* Task-list boxes drawn explicitly: the native checkbox prints as a
-   small artefact that reads as neither empty nor ticked. */
+   small artefact that reads as neither empty nor ticked. The gap after
+   the box comes from redcarpet's inline margin-right, which wins over
+   anything set here, so it is not repeated. The tick is a background
+   image: pseudo-elements on replaced elements are not reliably
+   painted by WebKit in print, while a background is. */
 li input[type="checkbox"] {
 	-webkit-appearance: none;
 	appearance: none;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
 	width: 0.92em;
 	height: 0.92em;
 	border: 0.7pt solid #5f6368;
 	border-radius: 2px;
-	background: #fff;
+	background-color: #fff;
 	margin-left: -1.45em;
-	margin-right: 0.45em;
 	vertical-align: -0.14em;
-	position: relative;
 }
 
-li input[type="checkbox"]:checked::after {
-	content: "✓";
-	position: absolute;
-	inset: 0;
-	font-size: 0.78em;
-	line-height: 1;
-	text-align: center;
-	color: #1a1a1a;
+li input[type="checkbox"]:checked {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%231a1a1a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 0.72em;
 }
 
 hr {
