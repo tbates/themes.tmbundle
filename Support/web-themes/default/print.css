@@ -1,85 +1,256 @@
+/*
+	Print style for HTML output: an editorial/journal sheet meant to read
+	well on paper. The page margins come from the print info (0.5 in), so
+	the body itself carries none. All sizes hang off the root font size,
+	which the preview zoom scales through --tm-print-zoom (set from the
+	app; see OakWebPreviewPrintZoomScript), so printed text grows and
+	shrinks with clean rewrapping instead of tiling across extra pages.
+*/
+
+html {
+	font-size: calc(10.5pt * var(--tm-print-zoom, 1));
+}
+
 body {
-	font-family: "Palatino", "Book Antiqua", "Baskerville", serif;
-	font-size: 10pt;
-	margin: 2em 2em 2em 4.5em;
-}
-#tm_webpreview_header {
-	display: none;
+	margin: 0;
+	padding: 0;
+	color: #1a1a1a;
+	background: #fff;
+	font-family: "Iowan Old Style", "Charter", "Palatino", Georgia, serif;
+	font-size: 1rem;
+	line-height: 1.55;
+	font-kerning: normal;
+	font-variant-ligatures: common-ligatures;
+	overflow-wrap: break-word;
 }
 
-#tm_webpreview_footer {
-	display: none;
+#tm_webpreview_content {
+	margin: 0;
+	padding: 0;
 }
 
-	
-a:link, a:visited {
-	color: #520;
-	background: transparent;
-	font-weight: bold;
-	text-decoration: none;
+#tm_webpreview_header, #tm_webpreview_footer, #theme_switcher {
+	display: none !important;
 }
+
+h1, h2, h3, h4, h5, h6 {
+	break-after: avoid;
+	page-break-after: avoid;
+}
+
 h1 {
-	color: #333;
+	font-size: 1.85em;
+	font-weight: bold;
+	color: #111;
+	letter-spacing: -0.01em;
+	border-bottom: 0.75pt solid #333;
+	margin: 0 0 0.7em;
 }
+
+h1:not(:first-child) {
+	margin-top: 1.4em;
+}
+
 h2 {
-	color: #222;
+	font-size: 1.35em;
+	font-weight: 600;
+	color: #1a1a1a;
+	border-bottom: 0.4pt solid #ccc;
+	margin: 1.35em 0 0.5em;
 }
 
 h3 {
-	color: #333;
+	font-size: 1.12em;
+	font-weight: bold;
+	color: #222;
+	margin: 1.15em 0 0.35em;
 }
 
 h4 {
+	font-size: 1em;
+	font-weight: 600;
 	font-style: italic;
-	color: #666;
+	color: #333;
+	margin: 1em 0 0.3em;
+}
+
+h5, h6 {
+	font-size: 0.88em;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: #444;
+	margin: 1em 0 0.3em;
+}
+
+p {
+	margin: 0 0 0.75em;
+	orphans: 3;
+	widows: 3;
+	text-align: justify;
+	hyphens: auto;
+}
+
+/* Code and maths stay ragged right: stretching either reads badly.
+   Hyphenation also needs a lang attribute on the page; without one
+   WebKit justifies with wider word spaces instead. */
+pre, code, kbd, mjx-container, .MathJax, .math, math {
+	text-align: left;
+	hyphens: none;
+}
+
+a:link, a:visited {
+	color: #1d3c6a;
+	background: transparent;
+	text-decoration: underline;
+	text-decoration-thickness: 0.05em;
+	text-underline-offset: 0.14em;
+	text-decoration-color: #8fa3bf;
 }
 
 blockquote {
-	margin: 1em 25px;
-	padding-left: 1em;
+	margin: 0.9em 0;
+	padding: 0.15em 0 0.15em 1.1em;
+	border-left: 2pt solid #9aa0a6;
+	color: #3a3f45;
+	font-style: italic;
+	break-inside: avoid;
 }
 
-code, pre {
-	color: #1C360C;
+ul, ol {
+	margin: 0 0 0.8em;
+	padding-left: 1.5em;
 }
 
+li {
+	margin-bottom: 0.25em;
+	text-align: justify;
+	hyphens: auto;
+}
+
+/* Task-list boxes drawn explicitly: the native checkbox prints as a
+   small artefact that reads as neither empty nor ticked. */
+li input[type="checkbox"] {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 0.92em;
+	height: 0.92em;
+	border: 0.7pt solid #5f6368;
+	border-radius: 2px;
+	background: #fff;
+	margin-left: -1.45em;
+	margin-right: 0.45em;
+	vertical-align: -0.14em;
+	position: relative;
+}
+
+li input[type="checkbox"]:checked::after {
+	content: "✓";
+	position: absolute;
+	inset: 0;
+	font-size: 0.78em;
+	line-height: 1;
+	text-align: center;
+	color: #1a1a1a;
+}
+
+hr {
+	border: 0;
+	border-top: 0.5pt solid #bdbdbd;
+	margin: 1.4em 0;
+}
+
+code, pre, kbd {
+	font-family: "SF Mono", Menlo, Monaco, "Courier New", monospace;
+	font-variant-numeric: lining-nums;
+}
+
+code {
+	font-size: 0.83em;
+	background: #f5f5f3;
+	border: 0.4pt solid #e2e2dd;
+	border-radius: 2px;
+	padding: 0.06em 0.28em;
+	color: #1f2328;
+}
 
 pre {
-	padding: 10px 10px 10px 20px;
-	background-color: #f0f0f0;
-	border: 1px solid #cccbba;
+	font-size: 0.83em;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: #f7f7f5;
+	border: 0.5pt solid #d4d4cf;
+	border-left: 2.5pt solid #a8adb3;
+	border-radius: 2px;
+	padding: 0.7em 0.95em;
+	line-height: 1.45;
+	margin: 0.9em 0;
+	break-inside: avoid;
 }
 
-.pro_table {
-	border-top: 1px solid #919699;
-	border-left: 1px solid #919699;
+pre code {
+	background: transparent;
+	border: none;
+	padding: 0;
 }
-.pro_table th {
-	background: #E2E2E2;
-	border-bottom: 1px solid #919699;
-	border-right: 1px solid #919699;
-	font-weight: bold;
-	padding: 4px 8px 4px 8px;
+
+kbd {
+	font-size: 0.83em;
+	border: 0.5pt solid #bbb;
+	border-radius: 2px;
+	padding: 0.05em 0.3em;
+}
+
+table, .pro_table {
+	border-collapse: collapse;
+	width: 100%;
+	max-width: 100%;
+	margin: 1em 0;
+	font-size: 0.9em;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+	border-top: 1.25pt solid #222;
+	border-bottom: 1.25pt solid #222;
+}
+
+thead {
+	display: table-header-group;
+}
+
+tr {
+	break-inside: avoid;
+}
+
+table th, .pro_table th {
+	font-weight: 600;
 	text-align: left;
+	padding: 0.4em 0.6em;
+	border-bottom: 0.6pt solid #444;
 }
-.pro_table td {
-	border-bottom: 1px solid #919699;
-	border-right: 1px solid #919699;
-	padding: 8px;
+
+table td, .pro_table td {
+	padding: 0.4em 0.6em;
 	vertical-align: top;
+	overflow-wrap: break-word;
+	border-bottom: 0.35pt solid #ddd;
+}
+
+img, svg {
+	max-width: 100%;
+	height: auto;
+	break-inside: avoid;
 }
 
 .footnote {
-	color: #525151;
+	font-size: 0.75em;
+	vertical-align: super;
+	color: #3a3f45;
 }
-.footnote:before {
-	color: #525151;
-}
-.footnote:after {
-	color: #525151;
-}
+
 div.footnotes {
-   padding: 1em;
-   font-size: 90%;
-   background: #F0F0F0;
+	border-top: 0.5pt solid #bdbdbd;
+	margin-top: 1.4em;
+	padding-top: 0.6em;
+	font-size: 0.85em;
+	color: #3a3f45;
 }
