@@ -47,7 +47,10 @@ h1 {
 	margin: 0 0 0.7em;
 }
 
-h1:not(:first-child) {
+/* :first-of-type, not :first-child: the preview style <style> element
+   is the first child of #tm_webpreview_content, so an opening <h1>
+   is never :first-child. */
+h1:not(:first-of-type) {
 	margin-top: 1.4em;
 }
 
