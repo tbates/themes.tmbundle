@@ -87,14 +87,20 @@ p {
 	margin: 0 0 0.75em;
 	orphans: 3;
 	widows: 3;
+}
+
+/* Paragraphs justify only when the page declares a language:
+   hyphens: auto needs lang to hyphenate with, and Bundle Support's
+   htmloutput.rb emits a bare <html> with no lang, so justifying
+   unconditionally only stretches word spaces. */
+html[lang] p {
 	text-align: justify;
 	hyphens: auto;
 }
 
-/* Code and maths stay ragged right: stretching either reads badly.
-   Hyphenation also needs a lang attribute on the page; without one
-   WebKit justifies with wider word spaces instead. */
-pre, code, kbd, mjx-container, .MathJax, .math, math {
+/* List items and code/maths stay ragged right: stretching short
+   lines or formulae reads badly. */
+li, pre, code, kbd, mjx-container, .MathJax, .math, math {
 	text-align: left;
 	hyphens: none;
 }
@@ -124,8 +130,6 @@ ul, ol {
 
 li {
 	margin-bottom: 0.25em;
-	text-align: justify;
-	hyphens: auto;
 }
 
 /* Task-list items carry no bullet: the checkbox replaces it.
