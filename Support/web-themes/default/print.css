@@ -199,7 +199,9 @@ pre {
 	padding: 0.7em 0.95em;
 	line-height: 1.45;
 	margin: 0.9em 0;
-	break-inside: avoid;
+	/* No break-inside: avoid: a long block would be pushed whole onto
+	   the next page, leaving the previous one half empty. Code reads
+	   fine broken across pages. */
 }
 
 pre code {
@@ -248,6 +250,12 @@ table td, .pro_table td {
 	vertical-align: top;
 	overflow-wrap: break-word;
 	border-bottom: 0.35pt solid #ddd;
+}
+
+/* Keep the 1.25pt booktabs bottom rule crisp: no hairline under the
+   last body row competing with it. */
+table tbody tr:last-child td, .pro_table tbody tr:last-child td {
+	border-bottom: none;
 }
 
 img, svg {
