@@ -101,6 +101,14 @@ html[lang] p {
 	hyphens: auto;
 }
 
+/* A paragraph inside a list item (redcarpet's loose lists) is still a
+   list item: keep it ragged right even on a lang page. (0,1,3) beats
+   the (0,1,2) above. */
+html[lang] li p {
+	text-align: left;
+	hyphens: none;
+}
+
 /* List items and code/maths stay ragged right: stretching short
    lines or formulae reads badly. */
 li, pre, code, kbd, mjx-container, .MathJax, .math, math {
