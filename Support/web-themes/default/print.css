@@ -189,6 +189,7 @@ pre {
 }
 
 pre code {
+	font-size: 1em;
 	background: transparent;
 	border: none;
 	padding: 0;
